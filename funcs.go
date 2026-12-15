@@ -1,4 +1,4 @@
-package gocarregardortilemap
+package gocarregartilemap
 
 import "fmt"
 
