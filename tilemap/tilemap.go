@@ -39,6 +39,17 @@ type TilemapJSON struct {
 	Rows       int `json:"height"`
 }
 
+func NewTilemap(pathfile string) (*TilemapJSON, error) {
+	var tm TilemapJSON
+
+	if err := tm.Load(pathfile); err != nil {
+		return nil, fmt.Errorf("Erro ao carregar %s: %w", pathfile, err)
+	}
+
+	return &tm, nil
+
+}
+
 func (t *TilemapJSON) Load(pathfile string) error {
 
 	bytes, err := os.ReadFile(pathfile)
