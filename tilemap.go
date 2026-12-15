@@ -1,4 +1,4 @@
-package tilemap
+package gocarregartilemap
 
 import (
 	"encoding/json"
@@ -39,25 +39,14 @@ type TilemapJSON struct {
 	Rows       int `json:"height"`
 }
 
-func NewTilemap(pathfile string) (*TilemapJSON, error) {
-	var tm TilemapJSON
-
-	if err := tm.Load(pathfile); err != nil {
-		return nil, fmt.Errorf("Erro ao carregar %s: %w", pathfile, err)
-	}
-
-	return &tm, nil
-
-}
-
 func (t *TilemapJSON) Load(pathfile string) error {
 
 	bytes, err := os.ReadFile(pathfile)
 	if err != nil {
-		return fmt.Errorf("Error ao ler aqruivo %s: %s", pathfile, err.Error())
+		return fmt.Errorf("Error ao ler arquivo %s: %s", pathfile, err.Error())
 	}
 
-	err = json.Unmarshal(bytes, &t)
+	err = json.Unmarshal(bytes, t)
 
 	if err != nil {
 		return fmt.Errorf("Error ao ler arquivo %s: %s", pathfile, err.Error())
@@ -67,7 +56,7 @@ func (t *TilemapJSON) Load(pathfile string) error {
 
 	for i := range t.Tilesets {
 
-		tilesetFile := "./" + dir + "/" + t.Tilesets[i].Source
+		tilesetFile := filepath.Join(dir, t.Tilesets[i].Source)
 
 		if err := t.Tilesets[i].Json.Load(tilesetFile); err != nil {
 			return fmt.Errorf("Error ao ler arquivo %s: %s", tilesetFile, err.Error())
@@ -88,7 +77,7 @@ func (t *TilemapJSON) Print() {
 
 		if v.Data != nil {
 			for i, d := range v.Data {
-				if i%v.Width == 0 {
+				if v.Width > 0 && i%v.Width == 0 {
 					fmt.Println()
 				}
 				fmt.Printf("%03d ", d)

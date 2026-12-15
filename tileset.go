@@ -1,4 +1,4 @@
-package tilemap
+package gocarregartilemap
 
 import (
 	"encoding/json"
@@ -22,13 +22,12 @@ type TilesetJSON struct {
 
 func (t *TilesetJSON) Load(filepath string) error {
 
-	var err error
 	bytes, err := os.ReadFile(filepath)
 	if err != nil {
 		return fmt.Errorf("Erro ao carregar arquivo : %w", err)
 	}
 
-	err = json.Unmarshal(bytes, &t)
+	err = json.Unmarshal(bytes, t)
 	if err != nil {
 		return fmt.Errorf("Erro ao deserializar JSON : %w", err)
 	}
