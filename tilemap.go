@@ -1,4 +1,4 @@
-package gocarregartilemap
+package gocarregardortilemap
 
 import (
 	"encoding/json"
